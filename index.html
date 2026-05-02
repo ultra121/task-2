@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Catchhub – Watch. Communicate. Create.</title>
+  <link rel="icon" href="favicon.jpg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;600;700;800&family=Open+Sans:wght@300;400;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      background: #ffffff;
+      color: #333;
+      overflow-x: hidden;
+    }
+
+    /* ══════════════════════════════
+       SECTION 1 – HERO
+    ══════════════════════════════ */
+    .hero {
+      background: linear-gradient(160deg, #e9ecef 0%, #f4f4f4 50%, #dde1e5 100%);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 55px 90px;
+      gap: 30px;
+      min-height: 360px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: '';
+      position: absolute;
+      bottom: -40px; right: -40px;
+      width: 320px; height: 320px;
+      background: rgba(255,255,255,0.25);
+      border-radius: 50%;
+    }
+
+    .hero-left {
+      flex: 0 0 280px;
+      z-index: 1;
+    }
+
+    .hero-left img.logo {
+      width: 185px;
+      display: block;
+      margin-bottom: 14px;
+    }
+
+    .hero-left .tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 800;
+      font-size: 13.5px;
+      letter-spacing: 3.5px;
+      color: #1a1a1a;
+      text-transform: uppercase;
+      margin-bottom: 5px;
+    }
+
+    .hero-left .sub {
+      font-size: 13px;
+      color: #777;
+      font-weight: 300;
+      margin-bottom: 26px;
+    }
+
+    .store-btns {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .store-btns img {
+      height: 44px;
+      border-radius: 7px;
+      cursor: pointer;
+      transition: transform 0.18s, box-shadow 0.18s;
+    }
+
+    .store-btns img:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(0,0,0,0.18);
+    }
+
+    .hero-right {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+      align-items: center;
+      z-index: 1;
+    }
+
+    .hero-right img {
+      max-width: 550px;
+      width: 100%;
+      filter: drop-shadow(0 18px 36px rgba(0,0,0,0.13));
+    }
+
+    /* ══════════════════════════════
+       SECTION 2 – CHANNELS
+    ══════════════════════════════ */
+    .channels {
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 90px 90px;
+      gap: 40px;
+    }
+
+    .channels .phones {
+      flex: 0 0 auto;
+      width: 46%;
+    }
+
+    .channels .phones img {
+      width: 100%;
+      filter: drop-shadow(0 24px 48px rgba(0,0,0,0.13));
+    }
+
+    .channels .info {
+      flex: 1;
+      text-align: center;
+      padding-left: 20px;
+    }
+
+    /* ══════════════════════════════
+       SECTION 3 – MESSAGES
+    ══════════════════════════════ */
+    .messages {
+      background: #f0f2f4;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 90px 90px;
+      gap: 40px;
+    }
+
+    .messages .info {
+      flex: 0 0 auto;
+      width: 260px;
+      text-align: center;
+    }
+
+    .messages .phones {
+      flex: 1;
+      display: flex;
+      justify-content: flex-end;
+    }
+
+    .messages .phones img {
+      max-width: 520px;
+      width: 100%;
+      filter: drop-shadow(0 24px 48px rgba(0,0,0,0.12));
+    }
+
+    /* ══════════════════════════════
+       SECTION 4 – IN FUTURE
+    ══════════════════════════════ */
+    .future {
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 90px 90px;
+      gap: 40px;
+    }
+
+    .future .phones {
+      flex: 0 0 auto;
+      width: 44%;
+    }
+
+    .future .phones img {
+      width: 100%;
+      filter: drop-shadow(0 24px 48px rgba(0,0,0,0.12));
+    }
+
+    .future .info {
+      flex: 1;
+      text-align: center;
+      padding-left: 10px;
+    }
+
+    .future .info .vectors {
+      width: 100%;
+      max-width: 320px;
+      margin: 0 auto 28px;
+      display: block;
+      opacity: 0.75;
+    }
+
+    /* ══════════════════════════════
+       SHARED – section title & desc
+    ══════════════════════════════ */
+    .sec-title {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      color: #1a1a1a;
+      margin-bottom: 18px;
+    }
+
+    .sec-desc {
+      font-size: 14px;
+      line-height: 2;
+      color: #777;
+      font-weight: 300;
+    }
+
+    /* ══════════════════════════════
+       SECTION 5 – FOOTER / CTA
+    ══════════════════════════════ */
+    .footer-cta {
+      background: #e8eaed;
+      text-align: center;
+      padding: 60px 40px 50px;
+    }
+
+    .footer-cta .dl-text {
+      font-size: 15px;
+      color: #555;
+      margin-bottom: 18px;
+      font-weight: 400;
+    }
+
+    .footer-cta .store-btns {
+      justify-content: center;
+      margin-bottom: 22px;
+    }
+
+    .footer-cta .contact {
+      font-size: 13px;
+      color: #666;
+      margin-bottom: 34px;
+    }
+
+    .footer-cta .contact a {
+      color: #e8531a;
+      font-weight: 700;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+    }
+
+    .footer-cta .contact a:hover {
+      text-decoration: underline;
+    }
+
+    .brand {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .brand img {
+      width: 46px;
+    }
+
+    .brand span {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      letter-spacing: 4px;
+      color: #aaa;
+      text-transform: uppercase;
+    }
+
+    /* ══════════════════════════════
+       RESPONSIVE
+    ══════════════════════════════ */
+    @media (max-width: 800px) {
+      .hero, .channels, .messages, .future {
+        flex-direction: column;
+        padding: 50px 24px;
+        text-align: center;
+      }
+      .hero-left { flex: unset; }
+      .channels .phones,
+      .messages .phones,
+      .future .phones { width: 100%; }
+      .messages .info,
+      .channels .info,
+      .future .info { padding: 0; }
+      .store-btns { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HERO ── -->
+  <section class="hero">
+    <div class="hero-left">
+      <img src="logo.png" alt="Catchhub" class="logo"/>
+      <p class="tagline">Watch. Communicate. Create.</p>
+      <p class="sub">Everything you need to socialise</p>
+      <div class="store-btns">
+        <img src="play_store.png" alt="Available on Android"/>
+        <img src="app_store.png" alt="Download on the App Store"/>
+      </div>
+    </div>
+    <div class="hero-right">
+      <img src="top_screens.png" alt="App preview screens"/>
+    </div>
+  </section>
+
+  <!-- ── CHANNELS ── -->
+  <section class="channels">
+    <div class="phones">
+      <img src="sec_screens.png" alt="Channels screens"/>
+    </div>
+    <div class="info">
+      <h2 class="sec-title">Channels</h2>
+      <p class="sec-desc">
+        Enjoy the videos and music you love.<br>
+        Create your own business<br>
+        or entertainment channel.
+      </p>
+    </div>
+  </section>
+
+  <!-- ── MESSAGES ── -->
+  <section class="messages">
+    <div class="info">
+      <h2 class="sec-title">Messages</h2>
+      <p class="sec-desc">
+        Communicate seamlessly.<br>
+        Create your own professional<br>
+        or social group chat
+      </p>
+    </div>
+    <div class="phones">
+      <img src="thhh_screens.png" alt="Messages screens"/>
+    </div>
+  </section>
+
+  <!-- ── IN FUTURE ── -->
+  <section class="future">
+    <div class="phones">
+      <img src="for_screens.png" alt="Future feature screens"/>
+    </div>
+    <div class="info">
+      <img src="vectors.png" alt="Future icons" class="vectors"/>
+      <h2 class="sec-title">In Future</h2>
+      <p class="sec-desc">
+        Communicate seamlessly.<br>
+        Create your own professional<br>
+        or social group chat
+      </p>
+    </div>
+  </section>
+
+  <!-- ── FOOTER CTA ── -->
+  <footer class="footer-cta">
+    <p class="dl-text">For download click here:</p>
+    <div class="store-btns">
+      <img src="play_store.png" alt="Available on Android"/>
+      <img src="app_store.png" alt="Download on the App Store"/>
+    </div>
+    <p class="contact">
+      Any questions? Feel free to <a href="#">CONTACT US</a>
+    </p>
+    <div class="brand">
+      <img src="peratude.png" alt="Peratude logo"/>
+      <span>Peratude</span>
+    </div>
+  </footer>
+
+</body>
+</html>
